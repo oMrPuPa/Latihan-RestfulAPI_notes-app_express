@@ -17,5 +17,8 @@
     "eslint-config-dicodingacademy": "^0.9.5",
     "globals": "^17.14.0",
     "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }
