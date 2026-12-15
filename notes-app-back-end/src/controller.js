@@ -25,3 +25,25 @@ export const createNote = (req, res, next) => {
    message: 'Catatan gagal ditambahkan'
   });
 };
+
+export const getNotes = (req, res) => {
+  return res.json({
+    status: 'success',
+    data: { notes }
+  });
+};
+
+export const getNoteById = (req, res) => {
+  const { id } = req.params;
+  const note = notes.find((n) => n.id === id);
+  if (note) {
+    return res.json({
+      status: 'success',
+      data: { note }
+    });
+  }
+  return res.status(404).json({
+    status: 'fail',
+    message: 'Catatan tidak ditemukan'
+  });
+};
