@@ -67,3 +67,21 @@ export const editNoteById = (req, res) => {
     message: 'Gagal memperbarui catatan. Id tidak ditemukan'
   });
 };
+
+export const deleteNoteById = (req, res) => {
+  const { id } = req.params;
+  const i = notes.findIndex((n) => n.id === id);
+
+  if (i !== -1) {
+    notes.splice(i, 1);
+    return res.json({
+      status: 'success',
+      message: 'Note Berhasil diDelete'
+    });
+  }
+
+  return res.status(404).json({
+    status: 'fail',
+    message: 'Note tidak ditemukan'
+  });
+};
