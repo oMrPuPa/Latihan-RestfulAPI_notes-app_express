@@ -47,3 +47,23 @@ export const getNoteById = (req, res) => {
     message: 'Catatan tidak ditemukan'
   });
 };
+
+export const editNoteById = (req, res) => {
+  const { id } = req.params;
+  const { title, tags, body } = req.body;
+  const updatedAt = new Date().toISOString();
+  const i = notes.findIndex((n) => n.id === id);
+
+  if (i !== -1) {
+    notes[i] = { ...notes[i], title, tags, body, updatedAt };
+    return res.json({
+      status: 'success',
+      message: 'Catatan berhasil diperbarui'
+    });
+  }
+
+  return res.status(404).json({
+    status: 'fail',
+    message: 'Gagal memperbarui catatan. Id tidak ditemukan'
+  });
+};
